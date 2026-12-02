@@ -24,6 +24,8 @@ A pack declares fields or decodes provider-specific records. Context and output 
 
 For a provider with multiple protocols, normalized models carry the selected native API. Models with unsupported routes stay outside both pickers. A provider can define its own catalog reader to combine multiple catalog views before normalization.
 
+A normalized model can also carry `requestHeaders`: headers the provider requires on every call for that model. Both projections apply them, so a per-model wire guarantee stays a catalog fact rather than an adapter special case.
+
 ## Acceptance
 
 - A fresh generated checkout can install from its lockfile, discover a fixture, and send a streamed chat from both native hosts.
