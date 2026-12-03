@@ -27,6 +27,22 @@ second checkout. A verified copy is the one shape that is self-contained.
 
 ## Schema migrations
 
+### PACK_SCHEMA_VERSION 3
+
+- Added an optional `requestHeaders` fact to `ModelFacts` and
+  `NormalizedModel`: headers every request for that model must carry. A provider
+  that has to pin a per-model guarantee on the wire expresses it as a fact, so
+  both host projections apply it instead of each adapter doing it separately.
+- `curated` entries may now set `requestHeaders`; a header with no name fails
+  validation at import time. A model without the fact carries no header field at
+  all, so an empty object cannot be read as a deliberate override.
+- Both projections apply the fact: Pi writes `Model.headers`, which its
+  OpenAI-compatible adapters merge into every request; OpenCode writes
+  `Model.Info.headers`, applied after provider headers and before the variant's.
+- Downstream packs need no code change: pass
+  `PACK_SCHEMA_VERSION` through as before, and set the fact only where the
+  vendor actually requires a header.
+
 ### PACK_SCHEMA_VERSION 2
 
 - Added `HttpQuotaWindow`, `HttpQuotaAccount`, and `HttpQuotaResponse` in
