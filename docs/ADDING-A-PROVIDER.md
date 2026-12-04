@@ -29,6 +29,11 @@ opts in by implementing `hooks.quota`:
 quota: (context) => readVendorQuota(context), // Promise<HttpQuotaAccount[]>
 ```
 
+When the vendor issues a separate key for account reads, declare `quotaAuth`
+beside `auth`; the quota hook still reads `context.apiKey`. `fetchQuota` falls
+back to `auth` when the extra key is unset, so the same pack keeps working
+without it. Never put a management key in `auth`: model routes reject it.
+
 Return one `HttpQuotaAccount` per upstream account. Each window needs an `id`,
 a `kind` (`session`, `weekly`, `monthly`, `other`), a `label` and a
 `usedPercent`. Facts the vendor publishes stay facts: **never invent a

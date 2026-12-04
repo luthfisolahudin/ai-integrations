@@ -27,6 +27,19 @@ second checkout. A verified copy is the one shape that is self-contained.
 
 ## Schema migrations
 
+### PACK_SCHEMA_VERSION 4
+
+- Added optional `Pack.quotaAuth`, a second credential for `hooks.quota` when a
+  vendor issues a separate key for account reads (for example a management key
+  that cannot call models). `fetchQuota` gives the hook that key; when it is
+  unset or absent, the pack's `auth` is used as before.
+- `quotaAuth` accepts the same shape as `auth` and is rejected when the pack has
+  no `hooks.quota`. A keyless `kind: "none"` stays keyless and does not fall
+  back.
+- Downstream packs need no code change unless they read a second credential:
+  pass `PACK_SCHEMA_VERSION` through as before and declare `quotaAuth` beside
+  `auth`, never the other way around (model routes reject management keys).
+
 ### PACK_SCHEMA_VERSION 3
 
 - Added an optional `requestHeaders` fact to `ModelFacts` and

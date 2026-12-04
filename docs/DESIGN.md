@@ -42,3 +42,7 @@ percentages alone can only be averaged, which is wrong once allowances differ.
 The contract keeps only the shape and the label rule, because the label is
 protocol surface: T3 renders `window.label` alone, so `quotaWindowLabel` names
 the provider there and every pack spells it the same way.
+
+A vendor that issues a separate credential for account reads declares
+`quotaAuth`; the catalog resolves it before calling the hook, so the hook keeps
+the one `HookContext` shape.
